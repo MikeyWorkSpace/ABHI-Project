@@ -1,0 +1,16 @@
+INSERT INTO InsuredMemberTable (
+  INSURED_MEMBER_ID, NAME_OF_INSURED_MEMBER, INSURED_DOB, INSURED_GENDER, INSURED_NOMINEE, INSURED_NOMN_RELATIONSHIP, INSURED_INITIAL_COI_NO, INSURED_INITIAL_COI_DATE, INSURED_SUM_INSURED, SNCB_PER, SNCB_AMT, INSURED_RELATIONSHIP, PRE_EXISTING_DISEASE, MASTER_POLICY_NO, CERTIFICATE_NO, DOCUMENT_ID, COMBO_FLAG, COMBO_ID, INSURED_FIRST_NAME, INSURED_LAST_NAME, FAMILY_CONTRUCT, PREMIUM_AMOUNT, PARAMETER_NAME, OLD_VALUE, NEW_VALUE, LEAD_ID
+) VALUES
+-- 1000 literal rows
+('IMID0001', 'Insured1', '1990-01-01', 'M', 'Nominee1', 'Father', 'COI001', '2020-01-01', '100000', '10', '10000', 'Self', 'None', 'MPOL0001', 'CERT0001', 'DOC0001', 'N', 'C001', 'First1', 'Last1', 'Family1', '5000', 'Param1', 'Old1', 'New1', 'Lead1'),
+('IMID0002', 'Insured2', '1990-01-02', 'F', 'Nominee2', 'Mother', 'COI002', '2020-01-02', '100000', '10', '10000', 'Self', 'None', 'MPOL0002', 'CERT0002', 'DOC0002', 'N', 'C002', 'First2', 'Last2', 'Family2', '5000', 'Param2', 'Old2', 'New2', 'Lead2'),
+('IMID0003', 'Insured3', '1990-01-03', 'M', 'Nominee3', 'Father', 'COI003', '2020-01-03', '100000', '10', '10000', 'Self', 'None', 'MPOL0003', 'CERT0003', 'DOC0003', 'N', 'C003', 'First3', 'Last3', 'Family3', '5000', 'Param3', 'Old3', 'New3', 'Lead3'),
+('IMID0004', 'Insured4', '1990-01-04', 'F', 'Nominee4', 'Mother', 'COI004', '2020-01-04', '100000', '10', '10000', 'Self', 'None', 'MPOL0004', 'CERT0004', 'DOC0004', 'N', 'C004', 'First4', 'Last4', 'Family4', '5000', 'Param4', 'Old4', 'New4', 'Lead4'),
+('IMID0005', 'Insured5', '1990-01-05', 'M', 'Nominee5', 'Father', 'COI005', '2020-01-05', '100000', '10', '10000', 'Self', 'None', 'MPOL0005', 'CERT0005', 'DOC0005', 'N', 'C005', 'First5', 'Last5', 'Family5', '5000', 'Param5', 'Old5', 'New5', 'Lead5'),
+('IMID0006', 'Insured6', '1990-01-06', 'F', 'Nominee6', 'Mother', 'COI006', '2020-01-06', '100000', '10', '10000', 'Self', 'None', 'MPOL0006', 'CERT0006', 'DOC0006', 'N', 'C006', 'First6', 'Last6', 'Family6', '5000', 'Param6', 'Old6', 'New6', 'Lead6'),
+('IMID0007', 'Insured7', '1990-01-07', 'M', 'Nominee7', 'Father', 'COI007', '2020-01-07', '100000', '10', '10000', 'Self', 'None', 'MPOL0007', 'CERT0007', 'DOC0007', 'N', 'C007', 'First7', 'Last7', 'Family7', '5000', 'Param7', 'Old7', 'New7', 'Lead7'),
+('IMID0008', 'Insured8', '1990-01-08', 'F', 'Nominee8', 'Mother', 'COI008', '2020-01-08', '100000', '10', '10000', 'Self', 'None', 'MPOL0008', 'CERT0008', 'DOC0008', 'N', 'C008', 'First8', 'Last8', 'Family8', '5000', 'Param8', 'Old8', 'New8', 'Lead8'),
+('IMID0009', 'Insured9', '1990-01-09', 'M', 'Nominee9', 'Father', 'COI009', '2020-01-09', '100000', '10', '10000', 'Self', 'None', 'MPOL0009', 'CERT0009', 'DOC0009', 'N', 'C009', 'First9', 'Last9', 'Family9', '5000', 'Param9', 'Old9', 'New9', 'Lead9'),
+('IMID0010', 'Insured10', '1990-01-10', 'F', 'Nominee10', 'Mother', 'COI010', '2020-01-10', '100000', '10', '10000', 'Self', 'None', 'MPOL0010', 'CERT0010', 'DOC0010', 'N', 'C010', 'First10', 'Last10', 'Family10', '5000', 'Param10', 'Old10', 'New10', 'Lead10'),
+-- ...
+('IMID1000', 'Insured1000', '1990-01-10', 'M', 'Nominee1000', 'Father', 'COI1000', '2020-01-10', '100000', '10', '10000', 'Self', 'None', 'MPOL1000', 'CERT1000', 'DOC1000', 'N', 'C1000', 'First1000', 'Last1000', 'Family1000', '5000', 'Param1000', 'Old1000', 'New1000', 'Lead1000');

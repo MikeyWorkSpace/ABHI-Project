@@ -1,0 +1,130 @@
+{
+    "config": {
+        "title": "Group Activ Health - Certificate of Insurance",
+        "author": "anushree.patade",
+        "subject": "Certificate of Insurance",
+        "compressContent": false,
+        "headerImagePath": "CIS_Header.jpg",
+        "footerImagePath": "Footer_GHI.jpg",
+        "imageQuality": 100
+    },
+    "content": {
+        "heading": "Group Activ Health - Certificate of Insurance",
+        "bodyText": "This certificate is issued to confirm that the insurance coverage as detailed in this document has been provided for the specified policy period.",
+        "metadata": {
+            "MasterPolicyNumber": "71-20-00040-01-02",
+            "CertificateNumber": "GHI-HB-22-2043342-006",
+            "PolicyHolderName": "HDFC Bank Limited",
+            "ProductName": "Group Activ Health",
+            "MemberId": "40809915",
+            "ProposerName": "PAKKIRISAMY VENJADASALAPATHY",
+            "ProposerAddress": "4 11B 2 Nedunthstreet, Vadaguvalaveli Valangaiman Taluka",
+            "UniqueIdentificationNumber": "1861155",
+            "ProposerMobileNumber": "9787095824",
+            "ProposerEmailId": "Vpkrajkumar@Gmail.Com",
+            "StartDateTimeOfMasterPolicy": "",
+            "EndDateTimeOfMasterPolicy": "",
+            "InceptionDate": "14/08/2024",
+            "EndDate": "13/08/2025",
+            "PeriodOfInsurance": "1 Year",
+            "CoverageType": "Floater",
+            "FirstCoverageStartDate": "",
+            "ContactPhone": "1800 270 7000",
+            "ContactEmail": "care.healthinsurance@adityabirlacapital.com"
+        },
+        "insuredPersonDetails": [
+            {
+                "memberName": "John Doe",
+                "memberCode": "MEM001",
+                "dateOfBirth": "01/01/1980",
+                "gender": "Male",
+                "nominee": "Jane Doe",
+                "nomineeRelationship": "Spouse",
+                "SumInsured": "500000",
+                "NCBPercentage": "10%",
+                "NCBAmount": "50000",
+                "relationship": "Self",
+                "preExistingDiseases": "Diabetes"
+            },
+            {
+                "memberName": "Jane Doe",
+                "memberCode": "MEM002",
+                "dateOfBirth": "05/05/1982",
+                "gender": "Female",
+                "nominee": "John Doe",
+                "nomineeRelationship": "Spouse",
+                "SumInsured": "500000",
+                "NCBPercentage": "10%",
+                "NCBAmount": "50000",
+                "relationship": "Spouse",
+                "preExistingDiseases": "None"
+            }
+        ],
+        "premiumDetails": {
+            "NetPremium": "18691.3",
+            "CGST": "1682.22",
+            "SGST": "1682.22",
+            "IGST": "1682.22",
+            "GrossPremium": "22055.74",
+            "PremiumPaymentMode": "Annual"
+        },
+        "premiumCertificate": {
+            "InceptionDate": "14/08/2024",
+            "EndDate": "13/08/2025",
+            "PremiumAmountInWords": "Twenty Two Thousand Fifty Five and Seventy Four Paise",
+            "instrumentDetails": [
+                {
+                    "InstrumentNumber": "CHK123456",
+                    "InstrumentDate": "14/08/2024",
+                    "Amount": "22055.74",
+                    "NameOfBank": "HDFC Bank"
+                }
+            ]
+        },
+        "coverSections": [
+            {
+                "name": "Base Covers",
+                "type": "Base",
+                "details": [
+                    {
+                        "sno": "1",
+                        "coverName": "In Patient Hospitalization",
+                        "coverageLimit": "1000000",
+                        "description": "Coverage for inpatient hospital treatment",
+                        "attributes": {
+                            "RoomType": "Non-AC General Ward",
+                            "DailyLimit": "2000",
+                            "WaitingPeriod": "30 days"
+                        }
+                    },
+                    {
+                        "sno": "2",
+                        "coverName": "Day Care Treatment",
+                        "coverageLimit": "500000",
+                        "description": "Coverage for day care procedures",
+                        "attributes": {
+                            "ProceduresCovered": "527",
+                            "MinimumCharge": "500"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Optional Covers",
+                "type": "Optional",
+                "details": [
+                    {
+                        "sno": "5",
+                        "coverName": "Critical Illness",
+                        "coverageLimit": "500000",
+                        "description": "Lump sum benefit for critical illnesses",
+                        "attributes": {
+                            "CriticalIllnesses": "35",
+                            "ClaimProcess": "Immediate"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

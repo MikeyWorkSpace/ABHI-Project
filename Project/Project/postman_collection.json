@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "PDF Generator API",
+    "description": "Insurance Certificate PDF Generation API with sync/async endpoints, combi merge, and database persistence.",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "replace-with-actual-jobId",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "health"]
+            },
+            "description": "Check if the API is running."
+          }
+        },
+        {
+          "name": "DB Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/db-health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "db-health"]
+            },
+            "description": "Check database connectivity. Returns DB product name, version, URL, user, and driver info."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sync PDF Generation",
+      "item": [
+        {
+          "name": "Generate Insurance Certificate (docID 575)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"config\": {\n    \"title\": \"Group Activ Health - Certificate of Insurance\",\n    \"author\": \"anushree.patade\",\n    \"subject\": \"Certificate of Insurance\",\n    \"compressContent\": false,\n    \"headerImagePath\": \"CIS_Header.jpg\",\n    \"footerImagePath\": \"Footer_GHI.jpg\",\n    \"imageQuality\": 100\n  },\n  \"content\": {\n    \"heading\": \"Group Activ Health - Certificate of Insurance\",\n    \"metadata\": {\n      \"MasterPolicyNumber\": \"71-20-00040-01-02\",\n      \"CertificateNumber\": \"GHI-HB-22-2043342-006\",\n      \"PolicyHolderName\": \"HDFC Bank Limited\",\n      \"ProductName\": \"Group Activ Health\",\n      \"MemberId\": \"40809915\",\n      \"ProposerName\": \"PAKKIRISAMY VENJADASALAPATHY\",\n      \"ProposerAddress\": \"4 11B 2 Nedunthstreet, Vadaguvalaveli Valangaiman Taluka\",\n      \"UniqueIdentificationNumber\": \"1861155\",\n      \"ProposerMobileNumber\": \"9787095824\",\n      \"ProposerEmailId\": \"test@example.com\",\n      \"StartDateTimeOfMasterPolicy\": \"\",\n      \"EndDateTimeOfMasterPolicy\": \"\",\n      \"InceptionDate\": \"14/08/2024\",\n      \"EndDate\": \"13/08/2025\",\n      \"PeriodOfInsurance\": \"1 Year\",\n      \"CoverageType\": \"Floater\",\n      \"FirstCoverageStartDate\": \"\",\n      \"ContactPhone\": \"1800 270 7000\",\n      \"ContactEmail\": \"care.healthinsurance@adityabirlacapital.com\"\n    },\n    \"insuredPersonDetails\": [\n      {\n        \"memberName\": \"John Doe\",\n        \"memberCode\": \"MEM001\",\n        \"dateOfBirth\": \"01/01/1980\",\n        \"gender\": \"Male\",\n        \"nominee\": \"Jane Doe\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"500000\",\n        \"NCBPercentage\": \"10%\",\n        \"NCBAmount\": \"50000\",\n        \"relationship\": \"Self\",\n        \"preExistingDiseases\": \"None\"\n      },\n      {\n        \"memberName\": \"Jane Doe\",\n        \"memberCode\": \"MEM002\",\n        \"dateOfBirth\": \"05/05/1982\",\n        \"gender\": \"Female\",\n        \"nominee\": \"John Doe\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"500000\",\n        \"NCBPercentage\": \"10%\",\n        \"NCBAmount\": \"50000\",\n        \"relationship\": \"Spouse\",\n        \"preExistingDiseases\": \"None\"\n      }\n    ],\n    \"premiumDetails\": {\n      \"NetPremium\": \"18691.3\",\n      \"CGST\": \"1682.22\",\n      \"SGST\": \"1682.22\",\n      \"IGST\": \"1682.22\",\n      \"GrossPremium\": \"22055.74\",\n      \"PremiumPaymentMode\": \"Annual\"\n    },\n    \"premiumCertificate\": {\n      \"InceptionDate\": \"14/08/2024\",\n      \"EndDate\": \"13/08/2025\",\n      \"PremiumAmountInWords\": \"Twenty Two Thousand Fifty Five and Seventy Four Paise\",\n      \"instrumentDetails\": [\n        {\n          \"InstrumentNumber\": \"CHK123456\",\n          \"InstrumentDate\": \"14/08/2024\",\n          \"Amount\": \"22055.74\",\n          \"NameOfBank\": \"HDFC Bank\"\n        }\n      ]\n    },\n    \"coverSections\": [\n      {\n        \"name\": \"Base Covers\",\n        \"type\": \"Base\",\n        \"details\": [\n          {\n            \"sno\": \"1\",\n            \"coverName\": \"In Patient Hospitalization\",\n            \"coverageLimit\": \"1000000\",\n            \"description\": \"Coverage for inpatient hospital treatment\"\n          },\n          {\n            \"sno\": \"2\",\n            \"coverName\": \"Day Care Treatment\",\n            \"coverageLimit\": \"500000\",\n            \"description\": \"Coverage for day care procedures\"\n          }\n        ]\n      },\n      {\n        \"name\": \"Optional Covers\",\n        \"type\": \"Optional\",\n        \"details\": [\n          {\n            \"sno\": \"5\",\n            \"coverName\": \"Critical Illness\",\n            \"coverageLimit\": \"500000\",\n            \"description\": \"Lump sum benefit for critical illnesses\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate"]
+            },
+            "description": "Generate an Insurance Certificate PDF synchronously (docID 575, GHI- prefix). Returns base64-encoded PDF."
+          }
+        },
+        {
+          "name": "Generate Group Active Secure (docID 576)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"config\": {\n    \"title\": \"Group Active Secure - Certificate of Insurance\",\n    \"author\": \"author-name\",\n    \"subject\": \"Certificate of Insurance\",\n    \"compressContent\": false,\n    \"headerImagePath\": \"CIS_Header.jpg\",\n    \"footerImagePath\": \"Footer_GHI.jpg\",\n    \"imageQuality\": 100,\n    \"docID\": 576\n  },\n  \"content\": {\n    \"heading\": \"Group Active Secure - Certificate of Insurance\",\n    \"metadata\": {\n      \"MasterPolicyNumber\": \"71-20-00050-01-01\",\n      \"CertificateNumber\": \"GFB-HB-22-3043342-001\",\n      \"PolicyHolderName\": \"ICICI Bank Limited\",\n      \"ProductName\": \"Group Active Secure\",\n      \"MemberId\": \"50809915\",\n      \"ProposerName\": \"RAMESH KUMAR\",\n      \"ProposerAddress\": \"123 Main Street, Mumbai\",\n      \"UniqueIdentificationNumber\": \"2861155\",\n      \"ProposerMobileNumber\": \"9876543210\",\n      \"ProposerEmailId\": \"test@example.com\",\n      \"InceptionDate\": \"01/01/2025\",\n      \"EndDate\": \"31/12/2025\",\n      \"PeriodOfInsurance\": \"1 Year\",\n      \"CoverageType\": \"Individual\",\n      \"ContactPhone\": \"1800 270 7000\",\n      \"ContactEmail\": \"care.healthinsurance@adityabirlacapital.com\"\n    },\n    \"insuredPersonDetails\": [\n      {\n        \"memberName\": \"Ramesh Kumar\",\n        \"memberCode\": \"MEM101\",\n        \"dateOfBirth\": \"15/03/1975\",\n        \"gender\": \"Male\",\n        \"nominee\": \"Sita Kumar\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"1000000\",\n        \"NCBPercentage\": \"0%\",\n        \"NCBAmount\": \"0\",\n        \"relationship\": \"Self\",\n        \"preExistingDiseases\": \"None\"\n      }\n    ],\n    \"premiumDetails\": {\n      \"NetPremium\": \"25000\",\n      \"CGST\": \"2250\",\n      \"SGST\": \"2250\",\n      \"IGST\": \"0\",\n      \"GrossPremium\": \"29500\",\n      \"PremiumPaymentMode\": \"Annual\"\n    },\n    \"coverSections\": [\n      {\n        \"name\": \"Base Covers\",\n        \"type\": \"Base\",\n        \"details\": [\n          {\n            \"sno\": \"1\",\n            \"coverName\": \"Hospitalization\",\n            \"coverageLimit\": \"1000000\",\n            \"description\": \"In-patient hospitalization coverage\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate"]
+            },
+            "description": "Generate a Group Active Secure PDF (docID 576, GFB- prefix). Returns base64-encoded PDF."
+          }
+        },
+        {
+          "name": "Generate Combi Proposal (1 of 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"config\": {\n    \"title\": \"Group Activ Health - Certificate of Insurance\",\n    \"author\": \"author-name\",\n    \"subject\": \"Certificate of Insurance\",\n    \"compressContent\": false,\n    \"headerImagePath\": \"CIS_Header.jpg\",\n    \"footerImagePath\": \"Footer_GHI.jpg\",\n    \"imageQuality\": 100\n  },\n  \"content\": {\n    \"heading\": \"Group Activ Health - Certificate of Insurance\",\n    \"cross_sale_reference_number\": \"B2C2326228653\",\n    \"number_of_combi_proposals\": 2,\n    \"metadata\": {\n      \"MasterPolicyNumber\": \"71-20-00040-01-02\",\n      \"CertificateNumber\": \"GHI-HB-22-2043342-006\",\n      \"PolicyHolderName\": \"HDFC Bank Limited\",\n      \"ProductName\": \"Group Activ Health\",\n      \"MemberId\": \"40809915\",\n      \"ProposerName\": \"PAKKIRISAMY VENJADASALAPATHY\",\n      \"ProposerAddress\": \"4 11B 2 Nedunthstreet\",\n      \"InceptionDate\": \"14/08/2024\",\n      \"EndDate\": \"13/08/2025\",\n      \"PeriodOfInsurance\": \"1 Year\",\n      \"CoverageType\": \"Floater\",\n      \"ContactPhone\": \"1800 270 7000\",\n      \"ContactEmail\": \"care.healthinsurance@adityabirlacapital.com\"\n    },\n    \"insuredPersonDetails\": [\n      {\n        \"memberName\": \"John Doe\",\n        \"memberCode\": \"MEM001\",\n        \"dateOfBirth\": \"01/01/1980\",\n        \"gender\": \"Male\",\n        \"nominee\": \"Jane Doe\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"500000\",\n        \"relationship\": \"Self\"\n      }\n    ],\n    \"premiumDetails\": {\n      \"NetPremium\": \"18691.3\",\n      \"GrossPremium\": \"22055.74\",\n      \"PremiumPaymentMode\": \"Annual\"\n    },\n    \"coverSections\": [\n      {\n        \"name\": \"Base Covers\",\n        \"type\": \"Base\",\n        \"details\": [\n          {\n            \"sno\": \"1\",\n            \"coverName\": \"In Patient Hospitalization\",\n            \"coverageLimit\": \"1000000\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate"]
+            },
+            "description": "First combi proposal (1 of 2). Returns 202 Accepted with WAITING status. Send the second proposal with same cross_sale_reference_number to trigger merge."
+          }
+        },
+        {
+          "name": "Generate Combi Proposal (2 of 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"config\": {\n    \"title\": \"Group Active Secure - Certificate of Insurance\",\n    \"author\": \"author-name\",\n    \"subject\": \"Certificate of Insurance\",\n    \"compressContent\": false,\n    \"headerImagePath\": \"CIS_Header.jpg\",\n    \"footerImagePath\": \"Footer_GHI.jpg\",\n    \"imageQuality\": 100,\n    \"docID\": 576\n  },\n  \"content\": {\n    \"heading\": \"Group Active Secure - Certificate of Insurance\",\n    \"cross_sale_reference_number\": \"B2C2326228653\",\n    \"number_of_combi_proposals\": 2,\n    \"metadata\": {\n      \"MasterPolicyNumber\": \"71-20-00050-01-01\",\n      \"CertificateNumber\": \"GFB-HB-22-3043342-001\",\n      \"PolicyHolderName\": \"HDFC Bank Limited\",\n      \"ProductName\": \"Group Active Secure\",\n      \"MemberId\": \"50809915\",\n      \"ProposerName\": \"PAKKIRISAMY VENJADASALAPATHY\",\n      \"ProposerAddress\": \"4 11B 2 Nedunthstreet\",\n      \"InceptionDate\": \"01/01/2025\",\n      \"EndDate\": \"31/12/2025\",\n      \"PeriodOfInsurance\": \"1 Year\",\n      \"CoverageType\": \"Individual\",\n      \"ContactPhone\": \"1800 270 7000\",\n      \"ContactEmail\": \"care.healthinsurance@adityabirlacapital.com\"\n    },\n    \"insuredPersonDetails\": [\n      {\n        \"memberName\": \"Ramesh Kumar\",\n        \"memberCode\": \"MEM101\",\n        \"dateOfBirth\": \"15/03/1975\",\n        \"gender\": \"Male\",\n        \"nominee\": \"Sita Kumar\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"1000000\",\n        \"relationship\": \"Self\"\n      }\n    ],\n    \"premiumDetails\": {\n      \"NetPremium\": \"25000\",\n      \"GrossPremium\": \"29500\",\n      \"PremiumPaymentMode\": \"Annual\"\n    },\n    \"coverSections\": [\n      {\n        \"name\": \"Base Covers\",\n        \"type\": \"Base\",\n        \"details\": [\n          {\n            \"sno\": \"1\",\n            \"coverName\": \"Hospitalization\",\n            \"coverageLimit\": \"1000000\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate"]
+            },
+            "description": "Second combi proposal (2 of 2) with same cross_sale_reference_number. Returns merged PDF (200 OK) when all proposals are received."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Async PDF Generation",
+      "item": [
+        {
+          "name": "Generate Certificate Async",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"config\": {\n    \"title\": \"Group Activ Health - Certificate of Insurance\",\n    \"author\": \"anushree.patade\",\n    \"subject\": \"Certificate of Insurance\",\n    \"compressContent\": false,\n    \"headerImagePath\": \"CIS_Header.jpg\",\n    \"footerImagePath\": \"Footer_GHI.jpg\",\n    \"imageQuality\": 100\n  },\n  \"content\": {\n    \"heading\": \"Group Activ Health - Certificate of Insurance\",\n    \"metadata\": {\n      \"MasterPolicyNumber\": \"71-20-00040-01-02\",\n      \"CertificateNumber\": \"GHI-HB-22-2043342-006\",\n      \"PolicyHolderName\": \"HDFC Bank Limited\",\n      \"ProductName\": \"Group Activ Health\",\n      \"MemberId\": \"40809915\",\n      \"ProposerName\": \"PAKKIRISAMY VENJADASALAPATHY\",\n      \"ProposerAddress\": \"4 11B 2 Nedunthstreet, Vadaguvalaveli\",\n      \"UniqueIdentificationNumber\": \"1861155\",\n      \"ProposerMobileNumber\": \"9787095824\",\n      \"ProposerEmailId\": \"test@example.com\",\n      \"InceptionDate\": \"14/08/2024\",\n      \"EndDate\": \"13/08/2025\",\n      \"PeriodOfInsurance\": \"1 Year\",\n      \"CoverageType\": \"Floater\",\n      \"ContactPhone\": \"1800 270 7000\",\n      \"ContactEmail\": \"care.healthinsurance@adityabirlacapital.com\"\n    },\n    \"insuredPersonDetails\": [\n      {\n        \"memberName\": \"John Doe\",\n        \"memberCode\": \"MEM001\",\n        \"dateOfBirth\": \"01/01/1980\",\n        \"gender\": \"Male\",\n        \"nominee\": \"Jane Doe\",\n        \"nomineeRelationship\": \"Spouse\",\n        \"SumInsured\": \"500000\",\n        \"NCBPercentage\": \"10%\",\n        \"NCBAmount\": \"50000\",\n        \"relationship\": \"Self\",\n        \"preExistingDiseases\": \"None\"\n      }\n    ],\n    \"premiumDetails\": {\n      \"NetPremium\": \"18691.3\",\n      \"CGST\": \"1682.22\",\n      \"SGST\": \"1682.22\",\n      \"IGST\": \"1682.22\",\n      \"GrossPremium\": \"22055.74\",\n      \"PremiumPaymentMode\": \"Annual\"\n    },\n    \"premiumCertificate\": {\n      \"InceptionDate\": \"14/08/2024\",\n      \"EndDate\": \"13/08/2025\",\n      \"PremiumAmountInWords\": \"Twenty Two Thousand Fifty Five and Seventy Four Paise\",\n      \"instrumentDetails\": [\n        {\n          \"InstrumentNumber\": \"CHK123456\",\n          \"InstrumentDate\": \"14/08/2024\",\n          \"Amount\": \"22055.74\",\n          \"NameOfBank\": \"HDFC Bank\"\n        }\n      ]\n    },\n    \"coverSections\": [\n      {\n        \"name\": \"Base Covers\",\n        \"type\": \"Base\",\n        \"details\": [\n          {\n            \"sno\": \"1\",\n            \"coverName\": \"In Patient Hospitalization\",\n            \"coverageLimit\": \"1000000\",\n            \"description\": \"Coverage for inpatient hospital treatment\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate/async",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate", "async"]
+            },
+            "description": "Submit async PDF generation. Returns 202 Accepted with jobId. Use the jobId to poll status."
+          }
+        },
+        {
+          "name": "Check Async Job Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/insurance-certificate/async/{{jobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "insurance-certificate", "async", "{{jobId}}"]
+            },
+            "description": "Poll async job status. Replace {{jobId}} with the jobId from the async response. Statuses: PENDING, PROCESSING, COMPLETED, FAILED."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Merge Status",
+      "item": [
+        {
+          "name": "Check Merge Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/pdf/merge-status/B2C2326228653",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pdf", "merge-status", "B2C2326228653"]
+            },
+            "description": "Check combi merge status for a cross_sale_reference_number. Returns expected/received counts, completion and merge status."
+          }
+        }
+      ]
+    }
+  ]
+}

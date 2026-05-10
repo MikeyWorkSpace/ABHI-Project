@@ -1,0 +1,56 @@
+-- Script to clean PolicyTable columns - keep only required fields
+USE master;
+GO
+
+-- PolicyTable: Keep 39 columns, drop the rest
+DECLARE @columns_to_keep TABLE (column_name NVARCHAR(128));
+INSERT INTO @columns_to_keep VALUES
+('SERIAL_NUMBER'), ('DOCUMENT_ID'), ('PRODUCT_CODE'), ('MASTER_POLICY_NO'), ('CERTIFICATE_NO'),
+('MASTER_POLICY_HOLDER_NAME'), ('PRODUCT_NAME'), ('PLAN_NAME'), ('UNIQUE_MEMBER_ID'), ('NAME_OF_INSURED'),
+('INSURED_ADDRESS_COMMUNICATION'), ('UNIQUE_IDENTIFICATION_NO'), ('CUSTOMER_MOBILE'), ('CUSTOMER_EMAIL_ID'),
+('POLICY_INCEPTION_DATE_TIME'), ('POLICY_EXPIRY_DATE_TIME'), ('COI_START_DATE'), ('COI_END_DATE'),
+('POLICY_TERM'), ('POLICY_TYPE'), ('INITIAL_START_DATE'), ('NET_PREMIUM'), ('CGST'), ('SGST_UTGST'),
+('IGST'), ('GROSS_PREMIUM'), ('PAYMENT_MODE'), ('PREMIUM_AMOUNT_WORDS'), ('INSTRUMENT_NUMBER'),
+('INSTRUMENT_DATE'), ('AMOUNT'), ('NAME_OF_THE_BANK'), ('POLICY_ISSUE_DATE'), ('COI_ISSUE_DATE'),
+('SUM_INSURED'), ('COI_COVER_COUNT'), ('PROCESSING_STATUS'), ('STATUS_UPDATED_AT'), ('ERROR_MESSAGE');
+
+DECLARE @sql NVARCHAR(MAX) = '';
+SELECT @sql = @sql + 'ALTER TABLE PolicyTable DROP COLUMN ' + QUOTENAME(c.COLUMN_NAME) + ';' + CHAR(13)
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME = 'PolicyTable'
+AND c.COLUMN_NAME NOT IN (SELECT column_name FROM @columns_to_keep);
+
+EXEC sp_executesql @sql;
+GO
+
+-- InsuredMemberTable: Keep 13 columns, drop the rest
+DECLARE @insured_columns_to_keep TABLE (column_name NVARCHAR(128));
+INSERT INTO @insured_columns_to_keep VALUES
+('SERIAL_NUMBER'), ('INSURED_MEMBER_ID'), ('NAME_OF_INSURED_MEMBER'), ('INSURED_DOB'), ('INSURED_GENDER'),
+('INSURED_NOMINEE'), ('INSURED_NOMN_RELATIONSHIP'), ('INSURED_SUM_INSURED'), ('SNCB_PER'), ('SNCB_AMT'),
+('INSURED_RELATIONSHIP'), ('PRE_EXISTING_DISEASE'), ('INSURED_INITIAL_COI_DATE'), ('MASTER_POLICY_NO'),
+('CERTIFICATE_NO'), ('DOCUMENT_ID'), ('INSURED_FIRST_NAME'), ('INSURED_LAST_NAME'), ('RELATIONSHIP');
+
+DECLARE @insured_sql NVARCHAR(MAX) = '';
+SELECT @insured_sql = @insured_sql + 'ALTER TABLE InsuredMemberTable DROP COLUMN ' + QUOTENAME(c.COLUMN_NAME) + ';' + CHAR(13)
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME = 'InsuredMemberTable'
+AND c.COLUMN_NAME NOT IN (SELECT column_name FROM @insured_columns_to_keep);
+
+EXEC sp_executesql @insured_sql;
+GO
+
+-- CoverTable: Keep 9 columns, drop the rest
+DECLARE @cover_columns_to_keep TABLE (column_name NVARCHAR(128));
+INSERT INTO @cover_columns_to_keep VALUES
+('SERIAL_NUMBER'), ('COVER_ID'), ('COVER_NAME'), ('COVER_PART'), ('COVER_DESCRIPTION'), ('COVER_SI'),
+('COVER_TYPE'), ('MASTER_POLICY_NO'), ('CERTIFICATE_NO'), ('DOCUMENT_ID');
+
+DECLARE @cover_sql NVARCHAR(MAX) = '';
+SELECT @cover_sql = @cover_sql + 'ALTER TABLE CoverTable DROP COLUMN ' + QUOTENAME(c.COLUMN_NAME) + ';' + CHAR(13)
+FROM INFORMATION_SCHEMA.COLUMNS c
+WHERE c.TABLE_NAME = 'CoverTable'
+AND c.COLUMN_NAME NOT IN (SELECT column_name FROM @cover_columns_to_keep);
+
+EXEC sp_executesql @cover_sql;
+GO

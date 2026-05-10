@@ -1,0 +1,102 @@
+{
+  "config": {
+    "title": "Insurance Certificate with Dynamic Covers",
+    "author": "Insurance Admin",
+    "compressContent": true
+  },
+  "content": {
+    "heading": "Insurance Certificate - Dynamic Cover Sections",
+    "bodyText": "This certificate includes dynamically generated cover tables populated from API data.",
+    "metadata": {
+      "PolicyNumber": "POL-2026-001",
+      "PolicyHolderName": "Sample Company Ltd",
+      "InceptionDate": "01/01/2026",
+      "ExpiryDate": "31/12/2026",
+      "SumInsured": "5000000"
+    },
+    "coverSections": [
+      {
+        "name": "Base Covers",
+        "type": "Base",
+        "details": [
+          {
+            "coverName": "In Patient Hospitalization",
+            "coverageLimit": "1000000",
+            "description": "Coverage for inpatient hospital treatment",
+            "attributes": {
+              "RoomType": "Non-AC General Ward",
+              "DailyLimit": "2000",
+              "WaitingPeriod": "30 days"
+            }
+          },
+          {
+            "coverName": "Day Care Treatment",
+            "coverageLimit": "500000",
+            "description": "Coverage for day care procedures",
+            "attributes": {
+              "ProceduresCovered": "527",
+              "MinimumCharge": "500"
+            }
+          },
+          {
+            "coverName": "Ambulance Service",
+            "coverageLimit": "50000",
+            "description": "Emergency ambulance charges",
+            "attributes": {
+              "CoverageType": "Ground Transportation Only"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Optional Covers",
+        "type": "Optional",
+        "details": [
+          {
+            "coverName": "Critical Illness",
+            "coverageLimit": "500000",
+            "description": "Lump sum benefit for critical illnesses",
+            "attributes": {
+              "CriticalIllnesses": "35",
+              "ClaimProcess": "Immediate",
+              "SurvivalPeriod": "30 days"
+            }
+          },
+          {
+            "coverName": "Personal Accident",
+            "coverageLimit": "1000000",
+            "description": "Coverage for accidental death or injury",
+            "attributes": {
+              "DeathBenefit": "100%",
+              "DisabilityBenefit": "50%"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Waiver Covers",
+        "type": "Waiver",
+        "details": [
+          {
+            "coverName": "Pre-existing Disease Waiver",
+            "coverageLimit": "Unlimited",
+            "description": "Waiver of exclusion for pre-existing conditions",
+            "attributes": {
+              "WaiverPeriod": "4 years",
+              "DiseasesWaived": "All declared pre-existing conditions"
+            }
+          },
+          {
+            "coverName": "Co-Payment Waiver",
+            "coverageLimit": "100%",
+            "description": "Waiver of policyholder's co-payment obligation",
+            "attributes": {
+              "ApplicableTo": "Network Hospitals",
+              "LimitPerClaim": "500000"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

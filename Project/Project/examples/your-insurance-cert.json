@@ -1,0 +1,128 @@
+{
+    "config": {
+        "title": "Group Activ Health - Certificate of Insurance",
+        "author": "anushree.patade",
+        "subject": "Certificate of Insurance",
+        "compressContent": false,
+        "headerImagePath": "pexels-photo-4711052.jpeg",
+        "footerImagePath": "pexels-photo-4711052.jpeg",
+        "imageQuality": 100
+    },
+    "content": {
+        "heading": "Group Activ Health - Certificate of Insurance",
+        "bodyText": "This certificate is issued to confirm that the insurance coverage as detailed in this document has been provided for the specified policy period.",
+        "metadata": {
+            "MasterPolicyNumber": "71-20-00040-01-02",
+            "CertificateNumber": "GHI-HB-22-2043342-006",
+            "PolicyHolderName": "HDFC Bank Limited",
+            "ProductName": "Group Activ Health",
+            "MemberId": "40809915",
+            "ProposerName": "PAKKIRISAMY VENJADASALAPATHY",
+            "ProposerAddress": "4 11B 2 Nedunthstreet, Vadaguvalaveli Valangaiman Taluka",
+            "UniqueIdentificationNumber": "1861155",
+            "MobileNumber": "9787095824",
+            "EmailId": "Vpkrajkumar@Gmail.Com",
+            "InceptionDate": "14/08/2024",
+            "ExpiryDate": "13/08/2025",
+            "PeriodOfInsurance": "1 Year",
+            "CoverageType": "Floater",
+            "SumInsured": "1000000",
+            "NetPremium": "18691.3",
+            "CGST": "1682.22",
+            "SGST": "1682.22",
+            "GrossPremium": "22055.74",
+            "ContactPhone": "1800 270 7000",
+            "ContactEmail": "care.healthinsurance@adityabirlacapital.com"
+        },
+        "hyperlinks": [
+            {
+                "text": "Visit Company Website",
+                "url": "https://www.adityabirlacapital.com/healthinsurance"
+            }
+        ],
+        "coverSections": [
+            {
+                "name": "Base Covers",
+                "type": "Base",
+                "details": [
+                    {
+                        "coverName": "In Patient Hospitalization",
+                        "coverageLimit": "1000000",
+                        "description": "Coverage for inpatient hospital treatment",
+                        "attributes": {
+                            "RoomType": "Non-AC General Ward",
+                            "DailyLimit": "2000",
+                            "WaitingPeriod": "30 days"
+                        }
+                    },
+                    {
+                        "coverName": "Day Care Treatment",
+                        "coverageLimit": "500000",
+                        "description": "Coverage for day care procedures",
+                        "attributes": {
+                            "ProceduresCovered": "527",
+                            "MinimumCharge": "500"
+                        }
+                    },
+                    {
+                        "coverName": "Ambulance Service",
+                        "coverageLimit": "50000",
+                        "description": "Emergency ambulance charges",
+                        "attributes": {
+                            "CoverageType": "Ground Transportation Only"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Optional Covers",
+                "type": "Optional",
+                "details": [
+                    {
+                        "coverName": "Critical Illness",
+                        "coverageLimit": "500000",
+                        "description": "Lump sum benefit for critical illnesses",
+                        "attributes": {
+                            "CriticalIllnesses": "35",
+                            "ClaimProcess": "Immediate",
+                            "SurvivalPeriod": "30 days"
+                        }
+                    },
+                    {
+                        "coverName": "Personal Accident",
+                        "coverageLimit": "1000000",
+                        "description": "Coverage for accidental death or injury",
+                        "attributes": {
+                            "DeathBenefit": "100%",
+                            "DisabilityBenefit": "50%"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Waiver Covers",
+                "type": "Waiver",
+                "details": [
+                    {
+                        "coverName": "Pre-existing Disease Waiver",
+                        "coverageLimit": "Unlimited",
+                        "description": "Waiver of exclusion for pre-existing conditions",
+                        "attributes": {
+                            "WaiverPeriod": "4 years",
+                            "DiseasesWaived": "All declared pre-existing conditions"
+                        }
+                    },
+                    {
+                        "coverName": "Co-Payment Waiver",
+                        "coverageLimit": "100%",
+                        "description": "Waiver of policyholder's co-payment obligation",
+                        "attributes": {
+                            "ApplicableTo": "Network Hospitals",
+                            "LimitPerClaim": "500000"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

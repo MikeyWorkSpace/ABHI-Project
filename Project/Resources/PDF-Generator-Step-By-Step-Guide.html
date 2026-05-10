@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Generator – Step-by-Step Guide: Adding a New JSON Attribute (JSON → PDF + DB)</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #1a1a1a;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 15mm 20mm;
+            background: #fff;
+        }
+        .no-print {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 6px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-size: 10pt;
+            color: #856404;
+        }
+        h1 {
+            font-size: 18pt;
+            color: #0d47a1;
+            border-bottom: 3px solid #0d47a1;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #1565c0;
+            margin-top: 28px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+        }
+        h3 {
+            font-size: 12pt;
+            color: #333;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            color: #666;
+            margin-top: -8px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 10pt;
+        }
+        th {
+            background: #e3f2fd;
+            color: #0d47a1;
+            text-align: left;
+            padding: 8px 10px;
+            border: 1px solid #bbdefb;
+            font-weight: 600;
+        }
+        td {
+            padding: 7px 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        tr:nth-child(even) td {
+            background: #fafafa;
+        }
+        .file-path {
+            font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+            font-size: 9pt;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 6px;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+        pre {
+            background: #263238;
+            color: #eeffff;
+            padding: 14px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+        pre .comment { color: #78909c; }
+        pre .keyword { color: #c792ea; }
+        pre .string { color: #c3e88d; }
+        pre .annotation { color: #ffcb6b; }
+        pre .type { color: #82aaff; }
+        .step-box {
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #1565c0;
+            border-radius: 4px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            background: #fafafa;
+        }
+        .step-number {
+            display: inline-block;
+            background: #1565c0;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 13pt;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        .step-title {
+            font-size: 13pt;
+            font-weight: 600;
+            color: #1565c0;
+            vertical-align: middle;
+        }
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #ffa000;
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 10pt;
+        }
+        .note strong { color: #e65100; }
+        .flow-diagram {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 10pt;
+            line-height: 2;
+            text-align: center;
+        }
+        .flow-diagram .arrow { color: #1565c0; font-weight: bold; }
+        .flow-diagram .label { color: #666; font-size: 9pt; }
+        .summary-table td:first-child { font-weight: 600; white-space: nowrap; }
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li {
+            padding: 4px 0 4px 28px;
+            position: relative;
+        }
+        .checklist li::before {
+            content: '☐';
+            position: absolute;
+            left: 4px;
+            font-size: 13pt;
+            color: #1565c0;
+        }
+        footer {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            font-size: 8pt;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="no-print">
+    <strong>💡 To save as PDF:</strong> Press <strong>Ctrl + P</strong> → set Destination to <strong>"Save as PDF"</strong> → Click <strong>Save</strong>.
+</div>
+
+<h1>PDF Generator – Step-by-Step Guide</h1>
+<p class="subtitle">Adding a New JSON Attribute with End-to-End Flow: JSON → PDF → Database</p>
+
+<!-- ============================================================ -->
+<h2>Overview</h2>
+
+<p>This guide walks through adding a new attribute to the JSON request payload and utilizing it across the PDF template and database persistence layer.</p>
+
+<table class="summary-table">
+    <tr>
+        <th>#</th>
+        <th>File</th>
+        <th>Layer</th>
+        <th>Purpose</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td><span class="file-path">models/PDFContent.java</span></td>
+        <td>Model / DTO</td>
+        <td>Add field so Jackson can deserialize from JSON</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td><span class="file-path">templates/InsuranceCertificateTemplate.java</span></td>
+        <td>PDF Rendering</td>
+        <td>Render the new field inside the PDF</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td><span class="file-path">entity/CertificateMasterEntity.java</span></td>
+        <td>JPA Entity</td>
+        <td>Map the field to a database column</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td><span class="file-path">service/PdfJobService.java</span></td>
+        <td>Service</td>
+        <td>Map from model → entity when persisting</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td><span class="file-path">resources/schema.sql</span></td>
+        <td>Database DDL</td>
+        <td>Add column to table definition</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>Note:</strong> If you only need the field in the PDF (no DB storage), you only need files <strong>#1</strong> and <strong>#2</strong>.
+</div>
+
+<!-- ============================================================ -->
+<h2>Data Flow</h2>
+
+<div class="flow-diagram">
+    <strong>JSON Request</strong><br>
+    <span class="arrow">↓</span> <span class="label">(Jackson auto-deserialize)</span><br>
+    <strong>PDFContent model</strong> <span class="file-path">File #1</span><br>
+    <span class="arrow">↓</span><br>
+    <strong>InsuranceCertificateTemplate</strong> <span class="file-path">File #2</span> <span class="arrow">→</span> renders in PDF<br>
+    <span class="arrow">↓</span><br>
+    <strong>PdfJobService</strong> <span class="file-path">File #4</span> <span class="arrow">→</span> maps to <strong>CertificateMasterEntity</strong> <span class="file-path">File #3</span><br>
+    <span class="arrow">↓</span><br>
+    <strong>Database</strong> <span class="file-path">File #5</span>
+</div>
+
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<h2>Detailed Steps</h2>
+
+<p>The example below uses a field called <code>yourNewField</code>. Replace this with your actual attribute name.</p>
+
+<!-- STEP 1 -->
+<div class="step-box">
+    <span class="step-number">1</span>
+    <span class="step-title">Add the field to the Model</span>
+    <br><br>
+    <strong>File:</strong> <span class="file-path">src/main/java/com/pdfgenerator/models/PDFContent.java</span>
+    <br><br>
+    <strong>What to do:</strong> Add a private field with getter and setter. Jackson will automatically map the JSON key to this field.
+
+<pre><span class="comment">// Add field declaration (alongside other fields)</span>
+<span class="keyword">private</span> String yourNewField;
+
+<span class="comment">// Add getter &amp; setter</span>
+<span class="keyword">public</span> String <span class="type">getYourNewField</span>() { <span class="keyword">return</span> yourNewField; }
+<span class="keyword">public void</span> <span class="type">setYourNewField</span>(String yourNewField) {
+    <span class="keyword">this</span>.yourNewField = yourNewField;
+}</pre>
+
+    <div class="note">
+        <strong>Tip:</strong> If the field logically belongs in a nested object (e.g., premium info, cover detail), add it to the appropriate model class instead — such as <span class="file-path">PremiumCertificate.java</span>, <span class="file-path">CoverSection.java</span>, <span class="file-path">InsuredPersonDetail.java</span>, etc.
+    </div>
+
+    <strong>Corresponding JSON input:</strong>
+
+<pre>{
+  <span class="string">"content"</span>: {
+    <span class="string">"heading"</span>: <span class="string">"Certificate of Insurance"</span>,
+    <span class="string">"yourNewField"</span>: <span class="string">"Your value here"</span>,
+    ...
+  }
+}</pre>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-box">
+    <span class="step-number">2</span>
+    <span class="step-title">Use the field in the Template</span>
+    <br><br>
+    <strong>File:</strong> <span class="file-path">src/main/java/com/pdfgenerator/templates/InsuranceCertificateTemplate.java</span>
+    <br>(or <span class="file-path">GroupActiveSecureTemplate.java</span> — whichever template needs it)
+    <br><br>
+    <strong>What to do:</strong> Access the field from the <code>PDFContent</code> object and render it in the PDF using iText elements.
+
+<pre><span class="comment">// Read the value from content model</span>
+String val = content.<span class="type">getYourNewField</span>();
+
+<span class="comment">// Render in the PDF (with null safety)</span>
+<span class="keyword">if</span> (val != <span class="keyword">null</span> &amp;&amp; !val.<span class="type">isEmpty</span>()) {
+    document.<span class="type">add</span>(
+        <span class="keyword">new</span> <span class="type">Paragraph</span>(val)
+            .<span class="type">setFont</span>(normalFont)
+            .<span class="type">setFontSize</span>(9)
+    );
+}
+
+<span class="comment">// OR add to a table row</span>
+<span class="keyword">if</span> (val != <span class="keyword">null</span>) {
+    table.<span class="type">addCell</span>(<span class="keyword">new</span> <span class="type">Cell</span>().<span class="type">add</span>(
+        <span class="keyword">new</span> <span class="type">Paragraph</span>(<span class="string">"Your Label"</span>).<span class="type">setFont</span>(headerFont).<span class="type">setFontSize</span>(8)
+    ));
+    table.<span class="type">addCell</span>(<span class="keyword">new</span> <span class="type">Cell</span>().<span class="type">add</span>(
+        <span class="keyword">new</span> <span class="type">Paragraph</span>(val).<span class="type">setFont</span>(normalFont).<span class="type">setFontSize</span>(8)
+    ));
+}</pre>
+
+    <div class="note">
+        <strong>Note:</strong> If only 1 template uses this field, the other template simply ignores it — no changes needed there.
+    </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step-box">
+    <span class="step-number">3</span>
+    <span class="step-title">Add the column to the Entity</span>
+    <br><br>
+    <strong>File:</strong> <span class="file-path">src/main/java/com/pdfgenerator/entity/CertificateMasterEntity.java</span>
+    <br><br>
+    <strong>What to do:</strong> Add a JPA-annotated field mapping to the database column.
+
+<pre><span class="annotation">@Column</span>(name = <span class="string">"your_new_field"</span>, length = 100)
+<span class="keyword">private</span> String yourNewField;
+
+<span class="keyword">public</span> String <span class="type">getYourNewField</span>() { <span class="keyword">return</span> yourNewField; }
+<span class="keyword">public void</span> <span class="type">setYourNewField</span>(String yourNewField) {
+    <span class="keyword">this</span>.yourNewField = yourNewField;
+}</pre>
+
+    <div class="note">
+        <strong>Tip:</strong> Choose the correct entity class based on where the data logically belongs:
+        <br>• <span class="file-path">CertificateMasterEntity</span> — policy/certificate-level data
+        <br>• <span class="file-path">InsuredPersonDetailEntity</span> — per-member data
+        <br>• <span class="file-path">CoverEntity</span> — per-cover data
+        <br>• <span class="file-path">PremiumCertificateEntity</span> — premium/instrument data
+    </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step-box">
+    <span class="step-number">4</span>
+    <span class="step-title">Map Model → Entity in Service</span>
+    <br><br>
+    <strong>File:</strong> <span class="file-path">src/main/java/com/pdfgenerator/service/PdfJobService.java</span>
+    <br><br>
+    <strong>What to do:</strong> In the method that persists certificate data (around the <code>CertificateMasterEntity cert = new CertificateMasterEntity()</code> block, ~line 347), add the mapping.
+    <br><br>
+    <strong>Option A — If the field comes from the <code>metadata</code> map:</strong>
+
+<pre><span class="comment">// Inside the existing  if (metadata != null)  block:</span>
+cert.<span class="type">setYourNewField</span>(
+    metadata.<span class="type">getOrDefault</span>(<span class="string">"YourNewField"</span>, <span class="keyword">null</span>)
+);</pre>
+
+    <strong>Option B — If the field is a direct property on <code>PDFContent</code>:</strong>
+
+<pre>cert.<span class="type">setYourNewField</span>(content.<span class="type">getYourNewField</span>());</pre>
+</div>
+
+<!-- STEP 5 -->
+<div class="step-box">
+    <span class="step-number">5</span>
+    <span class="step-title">Add the column to the Database Schema</span>
+    <br><br>
+    <strong>File:</strong> <span class="file-path">src/main/resources/schema.sql</span>
+    <br><br>
+    <strong>What to do:</strong>
+    <br><br>
+    <strong>A. Update the CREATE TABLE statement</strong> (for fresh deployments):
+
+<pre><span class="comment">-- Add inside CREATE TABLE certificate_master, before the closing );</span>
+your_new_field              NVARCHAR(100)   NULL,</pre>
+
+    <strong>B. Run ALTER TABLE on existing database</strong> (for existing deployments):
+
+<pre><span class="keyword">ALTER TABLE</span> certificate_master
+<span class="keyword">ADD</span> your_new_field NVARCHAR(100) NULL;</pre>
+</div>
+
+<!-- ============================================================ -->
+<div class="page-break"></div>
+<h2>Quick Reference: Which Files for Which Scenario?</h2>
+
+<table>
+    <tr>
+        <th>Scenario</th>
+        <th>Files to Change</th>
+        <th>Count</th>
+    </tr>
+    <tr>
+        <td>JSON → PDF only (no DB)</td>
+        <td>Model + Template</td>
+        <td><strong>2 files</strong></td>
+    </tr>
+    <tr>
+        <td>JSON → PDF + DB</td>
+        <td>Model + Template + Entity + Service + Schema</td>
+        <td><strong>5 files</strong></td>
+    </tr>
+    <tr>
+        <td>JSON → DB only (no PDF rendering)</td>
+        <td>Model + Entity + Service + Schema</td>
+        <td><strong>4 files</strong></td>
+    </tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>Project Package Structure</h2>
+
+<table>
+    <tr><th>Package</th><th>Role</th><th>Key Files</th></tr>
+    <tr>
+        <td><span class="file-path">api/</span></td>
+        <td>REST controllers &amp; request/response DTOs</td>
+        <td>PDFGeneratorController, PDFGeneratorRequest</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">models/</span></td>
+        <td>POJOs for JSON deserialization (transfer layer)</td>
+        <td>PDFContent, PDFConfig, CoverSection, etc.</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">entity/</span></td>
+        <td>JPA entities mapped to DB tables</td>
+        <td>CertificateMasterEntity, CoverEntity, etc.</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">repository/</span></td>
+        <td>Spring Data JPA repositories</td>
+        <td>CertificateMasterRepository, etc.</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">service/</span></td>
+        <td>Business logic &amp; orchestration</td>
+        <td>PdfJobService, PdfMergeService</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">templates/</span></td>
+        <td>iText PDF rendering engines</td>
+        <td>InsuranceCertificateTemplate (575), GroupActiveSecureTemplate (576)</td>
+    </tr>
+    <tr>
+        <td><span class="file-path">utils/</span></td>
+        <td>Reusable helpers &amp; formatting</td>
+        <td>FontCache, TextFormattingConfig, CoverTableBuilder, etc.</td>
+    </tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>Pre-Flight Checklist</h2>
+
+<ul class="checklist">
+    <li>Field added to the correct model class with getter/setter</li>
+    <li>JSON key name matches the field name (camelCase)</li>
+    <li>Template renders the field with null-safety check</li>
+    <li>Entity has <code>@Column</code> annotation with correct column name</li>
+    <li>Service maps model field → entity field</li>
+    <li>schema.sql updated with new column</li>
+    <li>ALTER TABLE executed on existing database</li>
+    <li>Application tested with sample JSON containing the new field</li>
+    <li>Application tested with sample JSON <em>without</em> the new field (backward compatibility)</li>
+</ul>
+
+<footer>
+    PDF Generator – Step-by-Step Guide &nbsp;|&nbsp; Project: Java-PDF-Generator &nbsp;|&nbsp; Generated: March 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Build output
+target/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Generated PDFs
+output/
+
+# Logs
+*.log
+logs/
+
+# Sensitive files
+application-prod.properties
